@@ -41,7 +41,7 @@ If you're looking for the original pretty-printed JSON version, see [INITIAL_REA
 
 #### Epic Games&reg;
 
-- `/epic` &mdash; All (__6,739__<!--@epic.size-->) Epic Games&reg; games
+- `/epic` &mdash; All (__6,742__<!--@epic.size-->) Epic Games&reg; games
 
 #### Quick links to entire libraries (large files)
 
@@ -527,7 +527,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.json
 
 # Epic Games&reg;
 
-<details><summary><b>6,739</b><!--@epic.size--> games | <b>2026-12-13T17:34:58.682Z</b><!--@epic.date--> | <b>+69</b><!--@epic.diff|s--></summary>
+<details><summary><b>6,742</b><!--@epic.size--> games | <b>2026-12-13T20:42:46.242Z</b><!--@epic.date--> | <b>+3</b><!--@epic.diff|s--></summary>
 
 [`!.json`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/!.json) - All games (large file size)
 
