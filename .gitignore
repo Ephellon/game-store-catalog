@@ -1,3 +1,8 @@
+# main branch -- copied to .gitignore by update_readme.bat main
+# main publishes *.json for now; on 2027-01-31 it switches to *.jsonl:
+# swap the "*.jsonl" rule below for the two jsonl.gitignore catalog rules,
+# and set MAIN_FORMAT=jsonl in update_readme.bat.
+
 # Ignore these folders
 /.bin
 /.docs
@@ -9,4 +14,8 @@
 *.py
 *.schema
 .*.*
+?*.gitignore
 metadata.json
+
+# Catalog format: json
+*.jsonl
