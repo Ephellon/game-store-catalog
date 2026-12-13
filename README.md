@@ -10,7 +10,10 @@ If needed, you can [view a builder online](https://minkcbos.retool.com/app/game-
 
 If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](https://github.com/Ephellon/store-scraper).
 
-If you're looking for the original pretty-printed JSON version, see [INITIAL_README](INITIAL_README.md) - on the [`json` branch](https://github.com/Ephellon/game-store-catalog/tree/json) it is published as `README.md` alongside the `*.json` files. **The examples below are pretty-printed for readability only; in the actual `.jsonl` files, each entry is a single compact line.**
+**The examples below are pretty-printed for readability only; in the actual `.json`/`.jsonl` files, each entry is a single compact line.**
+
+* [`json` branch](https://github.com/Ephellon/game-store-catalog/tree/json) → the normal JSON files
+* [`jsonl` branch](https://github.com/Ephellon/game-store-catalog/tree/jsonl) → the new JSONL files
 
 ----
 
@@ -114,24 +117,60 @@ If you're looking for the original pretty-printed JSON version, see [INITIAL_REA
 // ...
 ```
 
-### Using the `.jsonl` files
+### Starting **January 31, 2027**
 
-Nothing else changes: `$.json` metadata stays pretty-printed JSON, and every line of every `.jsonl` file is exactly one entry from the corresponding old `.json` array, in the same order - just deformatted: one compact JSON value per LF-terminated UTF-8 line (a `[name, properties]` pair in `!.json`, a game object in the letter shards), with no indentation. Epic's file, for example, shrinks from ~3.5 MB pretty-printed to ~2.3 MB as JSONL (6,670 lines, matching `epic/$.json`).
+Files (**except** `$.json`) will be transitioned to `.jsonl` format.
 
-**Breaking change:** update any URL or filename from `.json` to `.jsonl` for every catalog file except `$.json`, and parse it line by line - `.jsonl` is JSON Lines (NDJSON), not a single JSON document, so whole-file `JSON.parse` will fail. Old `.json` URLs (except `$.json`) will stop working once the rollout lands.
+- In `!.jsonl`: one line = one `[name, gameObject]` pair.
+- In the letter files (`a.jsonl`, `s.jsonl`, …): one line = one game object.
 
-Best practices:
+For example, Epic shrinks from ~3.5 MB to ~2.3 MB (6,670 lines), and keeps all of its information (checked against `epic/$.json`).
 
-- **Stream it, don't load it.** Read one line at a time and `JSON.parse` / `json.loads` each line; a full catalog (Steam especially) never needs to be in memory at once.
-- **Sanity-check the line count.** For `!.json` it should equal `size` in that store's `$.json`; for the letter shards, their line counts together should too. Skip blank lines (e.g. a trailing newline).
-- **Enjoy the diffs.** One game per line means a catalog update diffs as +/- one line per changed game instead of a block of re-indented JSON. Keep lines in a stable order when regenerating, or diffs will churn.
-- **Need only one letter?** Use the matching letter shard (`a.json`, `s.json`, ...) instead of the whole `!.json`.
-- **Git/LFS note for maintainers:** the deformatting is done by a *cleaner* pass, and the existing `*.json` Git LFS pattern in `.gitattributes` does not match `.jsonl` - update patterns (or drop LFS for these files) as part of the rollout so the new files are tracked as intended.
+#### What is JSONL?
 
-Plain JavaScript (modern browsers and Node 18+ / Deno - uses global `fetch`, no imports or build step):
+A normal `.json` file is **one** big document, usually spread over many indented lines for readability.
+
+A `.jsonl` file has **no outer brackets and no commas between entries**. Each line is a complete, self-contained JSON value:
+
+JSON
+```json
+[
+    ["Example Game", {"price": 10}],
+    ["Another Game",  {"price": 20}]
+]
+```
+
+JSONL
+```jsonl
+["Example Game", {"price": 10}]
+["Another Game",  {"price": 20}]
+```
+
+#### Breaking changes
+
+- Rename every catalog file from `.json` to `.jsonl` — except `$.json`.
+- Parse it **line by line**, not as one whole file. Whole-file `JSON.parse` (or `json.loads`) will fail.
+- Old `.json` URLs (except `$.json`) will stop working when this rolls out.
+
+#### How to read it
+
+For each line: skip it if blank, otherwise parse that single line (`JSON.parse` in JavaScript, `json.loads` in Python). Process entries one at a time — there is no need to hold the whole catalog in memory, which matters most for the large Steam catalog.
+
+**Sanity check:** the line count of `!.jsonl` should equal `size` in that store's `$.json`. For the letter files, their line counts added together should equal it.
+
+#### Good to know
+
+- **Cleaner diffs:** one changed game = one changed line, instead of a whole re-indented block. Keep entries in a stable order when writing files, or diffs will churn.
+- **Only need one letter?** Download e.g. `a.jsonl` instead of the whole `!.jsonl`.
+
+#### Maintainers: Git/LFS
+
+Reformatting is done by the cleaner pass. The existing `*.json` pattern in `.gitattributes` does **not** match `.jsonl`, so update the patterns (or drop LFS for these files) during the rollout so the new files are tracked as intended.
+
+Plain JavaScript:
 
 ```js
-// Letter-shard lines are game objects directly; !.json lines are [name, game] pairs.
+// Letter-shard lines are game objects directly; !.jsonl lines are [name, game] pairs.
 async function loadJsonl(url) {
   const text = await (await fetch(url)).text();
   return text
@@ -140,10 +179,10 @@ async function loadJsonl(url) {
     .map(function (line) { return JSON.parse(line); });
 }
 
-loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.json")
+loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.jsonl")
   .then(function (games) { console.log(games[0].name, games[0].uuid, games[0].platforms); });
 
-// Whole catalog: loadJsonl(".../steam/!.json") resolves to [name, game][] pairs;
+// Whole catalog: loadJsonl(".../steam/!.jsonl") resolves to [name, game][] pairs;
 // use pair[1] (or const [name, game] = pair) for the game object.
 ```
 
@@ -153,7 +192,7 @@ Node:
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
 
-const rl = createInterface({ input: createReadStream('steam/!.json', 'utf8') });
+const rl = createInterface({ input: createReadStream('steam/!.jsonl', 'utf8') });
 for await (const line of rl) {
   if (!line.trim()) continue;
   const [name, game] = JSON.parse(line);
@@ -166,7 +205,7 @@ Python:
 ```python
 import json
 
-with open("steam/!.json", encoding="utf-8") as f:
+with open("steam/!.jsonl", encoding="utf-8") as f:
     for line in f:
         if not line.strip():
             continue
@@ -176,10 +215,11 @@ with open("steam/!.json", encoding="utf-8") as f:
 jq:
 
 ```sh
-jq -c . steam/!.json        # validate / re-emit compact lines
-jq -s . steam/!.json        # slurp back into one JSON array of pairs
-jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.json
+jq -c . steam/!.jsonl        # validate / re-emit compact lines
+jq -s . steam/!.jsonl        # slurp back into one JSON array of pairs
+jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 ```
+
 ----
 
 # PlayStation&reg;
