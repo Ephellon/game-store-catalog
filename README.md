@@ -6,6 +6,8 @@ This is a catalog of PlayStation&reg;, Xbox&reg;, Nintendo&reg;, Epic Games&reg;
 
 **Not updated regularly.**
 
+**January 31, 2027**: `.jsonl` files will be used, instead of `.json`.
+
 If needed, you can [view a builder online](https://minkcbos.retool.com/app/game-store-catalog) to help make URL schemas and see examples.
 
 If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](https://github.com/Ephellon/store-scraper).
@@ -16,11 +18,6 @@ If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](h
 * [`jsonl` branch](https://github.com/Ephellon/game-store-catalog/tree/jsonl) → the new JSONL files
 
 ----
-
-<!-- START REPLACEMENT --
-    "name": "([^"]+)(?:[&: ]+|\([&+: ]*\)|\[[&+: ]*\])"
-    "name": "$1"
--- END REPLACEMENT -->
 
 #### PlayStation&reg;
 
@@ -117,7 +114,7 @@ If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](h
 // ...
 ```
 
-### Starting **January 31, 2027**
+### Using the `.jsonl` files
 
 Files (**except** `$.json`) will be transitioned to `.jsonl` format.
 
@@ -136,14 +133,14 @@ JSON
 ```json
 [
     ["Example Game", {"price": 10}],
-    ["Another Game",  {"price": 20}]
+    ["Another Game", {"price": 20}]
 ]
 ```
 
 JSONL
 ```jsonl
 ["Example Game", {"price": 10}]
-["Another Game",  {"price": 20}]
+["Another Game", {"price": 20}]
 ```
 
 #### Breaking changes
