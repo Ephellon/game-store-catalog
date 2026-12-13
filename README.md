@@ -10,11 +10,7 @@ If needed, you can [view a builder online](https://minkcbos.retool.com/app/game-
 
 If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](https://github.com/Ephellon/store-scraper).
 
-**Starting with the next update, each store's catalog files move from `<store>/*.json` to `<store>/*.jsonl` (except `$.json`).**
-
-For the original pretty-printed JSON version of this README, see [INITIAL_README](INITIAL_README.md).
-
-**Note: The `.jsonl` examples below (and the per-store examples further down) are pretty-printed for readability only - in the actual `.jsonl` files, each entry is a single compact line.**
+If you're looking for the original pretty-printed JSON version, see [INITIAL_README](INITIAL_README.md) - on the [`json` branch](https://github.com/Ephellon/game-store-catalog/tree/json) it is published as `README.md` alongside the `*.json` files. **The examples below are pretty-printed for readability only; in the actual `.jsonl` files, each entry is a single compact line.**
 
 ----
 
@@ -25,27 +21,27 @@ For the original pretty-printed JSON version of this README, see [INITIAL_README
 
 #### PlayStation&reg;
 
-- `/psn` &mdash; All (__18,946__<!--@psn.size-->) PlayStation&reg; (PS4&trade; & PS5&trade;) games
-- `/ps5` &mdash; All (__10,639__<!--@ps5.size-->) PlayStation&reg;5&trade; games
-- `/ps4` &mdash; All (__12,358__<!--@ps4.size-->) PlayStation&reg;4&trade; games
+- `/psn` &mdash; All (__19,042__<!--@psn.size-->) PlayStation&reg; (PS4&trade; & PS5&trade;) games
+- `/ps5` &mdash; All (__10,718__<!--@ps5.size-->) PlayStation&reg;5&trade; games
+- `/ps4` &mdash; All (__12,386__<!--@ps4.size-->) PlayStation&reg;4&trade; games
 
 #### Xbox&reg;
 
-- `/xbox` &mdash; All (__18,106__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
-- `/xbox-console` &mdash; All (__18,106__<!--@xbox.size-->) Xbox&reg; games
-- `/xbox-pc` &mdash; All (__18,106__<!--@xbox.size-->) PC games
+- `/xbox` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
+- `/xbox-console` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; games
+- `/xbox-pc` &mdash; All (__18,178__<!--@xbox.size-->) PC games
 
 #### Nintendo&reg;
 
-- `/nintendo` &mdash; All (__13,302__<!--@nintendo.size-->) Nintendo&reg; games
+- `/nintendo` &mdash; All (__15,068__<!--@nintendo.size-->) Nintendo&reg; games
 
 #### Steam&reg;
 
-- `/steam` &mdash; All (__203,863__<!--@steam.size-->) Steam&reg; games
+- `/steam` &mdash; All (__206,192__<!--@steam.size-->) Steam&reg; games
 
 #### Epic Games&reg;
 
-- `/epic` &mdash; All (__6,670__<!--@epic.size-->) Epic Games&reg; games
+- `/epic` &mdash; All (__6,739__<!--@epic.size-->) Epic Games&reg; games
 
 #### Quick links to entire libraries (large files)
 
@@ -188,7 +184,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # PlayStation&reg;
 
-<details><summary><b>18,946</b><!--@psn.size--> games | <b>2026-12-08T07:10:14.594Z</b><!--@psn.date--> | <b>+107</b><!--@psn.diff|s--></summary>
+<details><summary><b>19,042</b><!--@psn.size--> games | <b>2026-12-13T17:42:14.083Z</b><!--@psn.date--> | <b>+96</b><!--@psn.diff|s--></summary>
 
 [`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/!.jsonl) - All games (large file size)
 
@@ -273,7 +269,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Xbox&reg;
 
-<details><summary><b>18,106</b><!--@xbox.size--> games | <b>2026-12-08T07:10:07.070Z</b><!--@xbox.date--> | <b>+75</b><!--@xbox.diff|s--></summary>
+<details><summary><b>18,178</b><!--@xbox.size--> games | <b>2026-12-13T17:43:15.497Z</b><!--@xbox.date--> | <b>+72</b><!--@xbox.diff|s--></summary>
 
 [`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/!.jsonl) - All games (large file size)
 
@@ -360,7 +356,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Nintendo&reg;
 
-<details><summary><b>13,302</b><!--@nintendo.size--> games | <b>2026-12-08T07:05:53.449Z</b><!--@nintendo.date--> | <b>+63</b><!--@nintendo.diff|s--></summary>
+<details><summary><b>15,068</b><!--@nintendo.size--> games | <b>2026-12-13T17:36:25.299Z</b><!--@nintendo.date--> | <b>+1,766</b><!--@nintendo.diff|s--></summary>
 
 [`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/!.jsonl) - All games (large file size)
 
@@ -445,7 +441,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Steam&reg;
 
-<details><summary><b>203,863</b><!--@steam.size--> games | <b>2026-12-08T07:43:14.511Z</b><!--@steam.date--> | <b>+1,489</b><!--@steam.diff|s--></summary>
+<details><summary><b>206,192</b><!--@steam.size--> games | <b>2026-12-13T18:27:21.453Z</b><!--@steam.date--> | <b>+2,329</b><!--@steam.diff|s--></summary>
 
 [`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/!.jsonl) - All games (large file size)
 
@@ -531,7 +527,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Epic Games&reg;
 
-<details><summary><b>6,670</b><!--@epic.size--> games | <b>2026-12-08T07:04:12.032Z</b><!--@epic.date--> | <b>+74</b><!--@epic.diff|s--></summary>
+<details><summary><b>6,739</b><!--@epic.size--> games | <b>2026-12-13T17:34:58.682Z</b><!--@epic.date--> | <b>+69</b><!--@epic.diff|s--></summary>
 
 [`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/!.jsonl) - All games (large file size)
 

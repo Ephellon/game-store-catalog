@@ -10,6 +10,8 @@ If needed, you can [view a builder online](https://minkcbos.retool.com/app/game-
 
 If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](https://github.com/Ephellon/store-scraper).
 
+If you're looking for the JSONL version, see the real [`README.md`](https://github.com/Ephellon/game-store-catalog/blob/main/README.md) on the [`main` branch](https://github.com/Ephellon/game-store-catalog/tree/main), where the catalog is published as `*.jsonl` files (except `$.json`).
+
 ----
 
 <!-- START REPLACEMENT --
