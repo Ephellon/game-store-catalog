@@ -27,21 +27,21 @@ If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](h
 
 #### Xbox&reg;
 
-- `/xbox` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
-- `/xbox-console` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; games
-- `/xbox-pc` &mdash; All (__18,178__<!--@xbox.size-->) PC games
+- `/xbox` &mdash; All (__18,195__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
+- `/xbox-console` &mdash; All (__18,195__<!--@xbox.size-->) Xbox&reg; games
+- `/xbox-pc` &mdash; All (__18,195__<!--@xbox.size-->) PC games
 
 #### Nintendo&reg;
 
-- `/nintendo` &mdash; All (__15,068__<!--@nintendo.size-->) Nintendo&reg; games
+- `/nintendo` &mdash; All (__15,090__<!--@nintendo.size-->) Nintendo&reg; games
 
 #### Steam&reg;
 
-- `/steam` &mdash; All (__206,192__<!--@steam.size-->) Steam&reg; games
+- `/steam` &mdash; All (__206,732__<!--@steam.size-->) Steam&reg; games
 
 #### Epic Games&reg;
 
-- `/epic` &mdash; All (__6,742__<!--@epic.size-->) Epic Games&reg; games
+- `/epic` &mdash; All (__6,757__<!--@epic.size-->) Epic Games&reg; games
 
 #### Quick links to entire libraries (large files)
 
@@ -118,8 +118,8 @@ If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](h
 
 Files (**except** `$.json`) will be transitioned to `.jsonl` format.
 
-- In `!.jsonl`: one line = one `[name, gameObject]` pair.
-- In the letter files (`a.jsonl`, `s.jsonl`, …): one line = one game object.
+- In `!.json`: one line = one `[name, gameObject]` pair.
+- In the letter files (`a.json`, `s.json`, …): one line = one game object.
 
 For example, Epic shrinks from ~3.5 MB to ~2.3 MB (6,670 lines), and keeps all of its information (checked against `epic/$.json`).
 
@@ -149,25 +149,10 @@ JSONL
 - Parse it **line by line**, not as one whole file. Whole-file `JSON.parse` (or `json.loads`) will fail.
 - Old `.json` URLs (except `$.json`) will stop working when this rolls out.
 
-#### How to read it
-
-For each line: skip it if blank, otherwise parse that single line (`JSON.parse` in JavaScript, `json.loads` in Python). Process entries one at a time — there is no need to hold the whole catalog in memory, which matters most for the large Steam catalog.
-
-**Sanity check:** the line count of `!.jsonl` should equal `size` in that store's `$.json`. For the letter files, their line counts added together should equal it.
-
-#### Good to know
-
-- **Cleaner diffs:** one changed game = one changed line, instead of a whole re-indented block. Keep entries in a stable order when writing files, or diffs will churn.
-- **Only need one letter?** Download e.g. `a.jsonl` instead of the whole `!.jsonl`.
-
-#### Maintainers: Git/LFS
-
-Reformatting is done by the cleaner pass. The existing `*.json` pattern in `.gitattributes` does **not** match `.jsonl`, so update the patterns (or drop LFS for these files) during the rollout so the new files are tracked as intended.
-
 Plain JavaScript:
 
 ```js
-// Letter-shard lines are game objects directly; !.jsonl lines are [name, game] pairs.
+// Letter-shard lines are game objects directly; !.json lines are [name, game] pairs.
 async function loadJsonl(url) {
   const text = await (await fetch(url)).text();
   return text
@@ -176,10 +161,10 @@ async function loadJsonl(url) {
     .map(function (line) { return JSON.parse(line); });
 }
 
-loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.jsonl")
+loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.json")
   .then(function (games) { console.log(games[0].name, games[0].uuid, games[0].platforms); });
 
-// Whole catalog: loadJsonl(".../steam/!.jsonl") resolves to [name, game][] pairs;
+// Whole catalog: loadJsonl(".../steam/!.json") resolves to [name, game][] pairs;
 // use pair[1] (or const [name, game] = pair) for the game object.
 ```
 
@@ -189,7 +174,7 @@ Node:
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
 
-const rl = createInterface({ input: createReadStream('steam/!.jsonl', 'utf8') });
+const rl = createInterface({ input: createReadStream('steam/!.json', 'utf8') });
 for await (const line of rl) {
   if (!line.trim()) continue;
   const [name, game] = JSON.parse(line);
@@ -202,7 +187,7 @@ Python:
 ```python
 import json
 
-with open("steam/!.jsonl", encoding="utf-8") as f:
+with open("steam/!.json", encoding="utf-8") as f:
     for line in f:
         if not line.strip():
             continue
@@ -212,9 +197,9 @@ with open("steam/!.jsonl", encoding="utf-8") as f:
 jq:
 
 ```sh
-jq -c . steam/!.jsonl        # validate / re-emit compact lines
-jq -s . steam/!.jsonl        # slurp back into one JSON array of pairs
-jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
+jq -c . steam/!.json        # validate / re-emit compact lines
+jq -s . steam/!.json        # slurp back into one JSON array of pairs
+jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.json
 ```
 
 ----
@@ -306,7 +291,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Xbox&reg;
 
-<details><summary><b>18,178</b><!--@xbox.size--> games | <b>2026-12-13T17:43:15.497Z</b><!--@xbox.date--> | <b>+72</b><!--@xbox.diff|s--></summary>
+<details><summary><b>18,195</b><!--@xbox.size--> games | <b>2026-12-15T07:09:05.282Z</b><!--@xbox.date--> | <b>+17</b><!--@xbox.diff|s--></summary>
 
 [`!.json`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/!.json) - All games (large file size)
 
@@ -393,7 +378,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Nintendo&reg;
 
-<details><summary><b>15,068</b><!--@nintendo.size--> games | <b>2026-12-13T17:36:25.299Z</b><!--@nintendo.date--> | <b>+1,766</b><!--@nintendo.diff|s--></summary>
+<details><summary><b>15,090</b><!--@nintendo.size--> games | <b>2026-12-15T07:03:45.266Z</b><!--@nintendo.date--> | <b>+22</b><!--@nintendo.diff|s--></summary>
 
 [`!.json`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/!.json) - All games (large file size)
 
@@ -478,7 +463,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Steam&reg;
 
-<details><summary><b>206,192</b><!--@steam.size--> games | <b>2026-12-13T18:27:21.453Z</b><!--@steam.date--> | <b>+2,329</b><!--@steam.diff|s--></summary>
+<details><summary><b>206,732</b><!--@steam.size--> games | <b>2026-12-15T07:15:52.369Z</b><!--@steam.date--> | <b>+540</b><!--@steam.diff|s--></summary>
 
 [`!.json`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/!.json) - All games (large file size)
 
@@ -564,7 +549,7 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Epic Games&reg;
 
-<details><summary><b>6,742</b><!--@epic.size--> games | <b>2026-12-13T20:42:46.242Z</b><!--@epic.date--> | <b>+3</b><!--@epic.diff|s--></summary>
+<details><summary><b>6,757</b><!--@epic.size--> games | <b>2026-12-15T07:16:31.152Z</b><!--@epic.date--> | <b>+15</b><!--@epic.diff|s--></summary>
 
 [`!.json`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/!.json) - All games (large file size)
 
