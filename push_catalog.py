@@ -1,10 +1,16 @@
 #!/usr/bin/env python
 """Commit and push catalog updates to GitHub.
 
-Replaces the Claude Haiku step of the "\\Personal\\Game Store Catalog"
-scheduled task. Runs as action 3 of that task (after --update.bat and
-update_readme.bat), and standalone every Sunday at 09:00 local time via
-"\\Personal\\Push Game Store Catalog".
+Replaces the Claude Haiku step of the "\Personal\Game Store Catalog"
+scheduled task, which runs it once per branch after --update.bat and
+update_readme.bat <branch>.
+
+Usage: python push_catalog.py [branch]
+The branch argument is optional and defaults to "main". Each branch lives
+in its own worktree (see worktree_dir): main is this folder, json and
+jsonl are the sibling game-store-catalog-json and game-store-catalog-jsonl
+folders. "python push_catalog.py json" commits and pushes the json
+worktree.
 
 git is invoked directly (no shell, no PowerShell) because spawning a
 PowerShell instance intermittently stalls for minutes on this machine.
@@ -17,17 +23,13 @@ Exit codes:
 
 from __future__ import annotations
 
-import ctypes
-import os
-import shutil
-import subprocess
-import sys
+import argparse, ctypes, os, shutil, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 REMOTE = "origin"
-BRANCH = "main"
+DEFAULT_BRANCH = "main"
 SUMMARY = "Catalog update"
 MESSAGE = "Games have been updated."
 README = "README.md"
@@ -68,19 +70,29 @@ def flag(title: str, body: str) -> None:
 
 
 def find_git() -> str:
-    found = shutil.which("git")
-    if found:
-        return found
+    # Git for Windows first: the first git on PATH is devkitPro's MSYS2 git,
+    # which writes POSIX paths that break the Windows worktrees.
     for candidate in (
         r"C:\Program Files\Git\cmd\git.exe",
         r"C:\Program Files\Git\mingw64\bin\git.exe",
     ):
         if Path(candidate).is_file():
             return candidate
+    found = shutil.which("git")
+    if found:
+        return found
     raise FileNotFoundError("git.exe not found on PATH or in the usual install locations")
 
 
-def git(exe: str, *args: str, timeout: int = GIT_TIMEOUT) -> subprocess.CompletedProcess[str]:
+def worktree_dir(branch: str) -> Path:
+    """main is this folder; every other branch is the sibling <repo>-<branch>.
+
+    update_readme.bat uses the same convention, so keep them in step.
+    """
+    return REPO if branch == DEFAULT_BRANCH else REPO.parent / f"{REPO.name}-{branch}"
+
+
+def git(exe: str, *args: str, cwd: Path = REPO, timeout: int = GIT_TIMEOUT) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ)
     # Fail fast instead of blocking on a credential prompt in a headless run.
     env["GIT_TERMINAL_PROMPT"] = "0"
@@ -89,7 +101,7 @@ def git(exe: str, *args: str, timeout: int = GIT_TIMEOUT) -> subprocess.Complete
     log(f"$ git {' '.join(args)}")
     result = subprocess.run(
         [exe, *args],
-        cwd=REPO,
+        cwd=cwd,
         env=env,
         capture_output=True,
         text=True,
@@ -106,7 +118,13 @@ def git(exe: str, *args: str, timeout: int = GIT_TIMEOUT) -> subprocess.Complete
 
 
 def main() -> int:
-    log(f"--- push_catalog starting in {REPO}")
+    ap = argparse.ArgumentParser(description="Commit and push catalog updates to GitHub")
+    ap.add_argument("branch", nargs="?", default=DEFAULT_BRANCH,
+                    help="Branch to commit and push (default: %(default)s)")
+    branch = ap.parse_args().branch
+
+    tree = worktree_dir(branch)
+    log(f"--- push_catalog starting in {tree} (branch: {branch})")
 
     try:
         exe = find_git()
@@ -115,15 +133,20 @@ def main() -> int:
         return 1
     log(f"using {exe}")
 
-    if git(exe, "rev-parse", "--is-inside-work-tree").returncode != 0:
-        flag("not a repository", f"{REPO} is not a git working tree; nothing was pushed.")
+    head = git(exe, "rev-parse", "--abbrev-ref", "HEAD", cwd=tree) if tree.is_dir() else None
+    if head is None or head.returncode != 0:
+        flag("not a repository", f"{tree} is not a git working tree; nothing was pushed.")
+        return 1
+    if head.stdout.strip() != branch:
+        flag("wrong branch", f"{tree} has {head.stdout.strip()} checked out, not {branch}; "
+             "nothing was pushed.")
         return 1
 
-    if git(exe, "add", "-A").returncode != 0:
+    if git(exe, "add", "-A", cwd=tree).returncode != 0:
         flag("staging failed", "git add -A failed. See .push_catalog.log for the git output.")
         return 1
 
-    staged = git(exe, "diff", "--cached", "--name-only")
+    staged = git(exe, "diff", "--cached", "--name-only", cwd=tree)
     if staged.returncode != 0:
         flag("staging check failed", "git diff --cached failed. See .push_catalog.log.")
         return 1
@@ -131,10 +154,12 @@ def main() -> int:
 
     if not files:
         log("no staged changes")
-        ahead = git(exe, "rev-list", "--count", f"{REMOTE}/{BRANCH}..{BRANCH}")
-        pending = ahead.stdout.strip() if ahead.returncode == 0 else "0"
+        ahead = git(exe, "rev-list", "--count", f"{REMOTE}/{branch}..{branch}", cwd=tree)
+        pending = ahead.stdout.strip() if ahead.returncode == 0 else ""
         if pending.isdigit() and int(pending) > 0:
-            log(f"{pending} local commit(s) not on {REMOTE}/{BRANCH}; pushing those")
+            log(f"{pending} local commit(s) not on {REMOTE}/{branch}; pushing those")
+        elif ahead.returncode != 0:
+            log(f"cannot query {REMOTE}/{branch} (new branch?); pushing {branch}")
         else:
             log("nothing to commit and nothing to push -- done")
             return 0
@@ -144,27 +169,27 @@ def main() -> int:
             flag(
                 "README not updated",
                 f"{len(files)} file(s) are staged but {README} is not among them, so "
-                "update_readme.bat probably did not run or made no change.\n\n"
+                f"update_readme.bat {branch} probably did not run or made no change.\n\n"
                 "Nothing was committed or pushed. The changes are left staged for "
                 f"inspection.\n\nLog: {LOG_FILE}",
             )
             return 2
         log(f"{README} is staged")
 
-        commit = git(exe, "commit", "-m", SUMMARY, "-m", MESSAGE)
+        commit = git(exe, "commit", "-m", SUMMARY, "-m", MESSAGE, cwd=tree)
         if commit.returncode != 0:
             flag("commit failed", "git commit failed. See .push_catalog.log for the git output.")
             return 1
 
-    if git(exe, "push", REMOTE, BRANCH, timeout=PUSH_TIMEOUT).returncode != 0:
+    if git(exe, "push", "-u", REMOTE, branch, cwd=tree, timeout=PUSH_TIMEOUT).returncode != 0:
         flag(
             "push failed",
-            f"git push {REMOTE} {BRANCH} failed -- the commit is local only.\n\n"
+            f"git push {REMOTE} {branch} failed -- the commit is local only.\n\n"
             f"Log: {LOG_FILE}",
         )
         return 1
 
-    log(f"pushed to {REMOTE}/{BRANCH} -- done")
+    log(f"pushed to {REMOTE}/{branch} -- done")
     return 0
 
 
