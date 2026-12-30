@@ -1,3 +1,5 @@
+# jsonl branch -- copied to .gitignore by update_readme.bat jsonl
+
 # Ignore these folders
 /.bin
 /.docs
@@ -9,4 +11,10 @@
 *.py
 *.schema
 .*.*
+?*.gitignore
 metadata.json
+INITIAL_README.md
+
+# Catalog format: jsonl ($.json store summaries stay .json)
+*.json
+!$.json

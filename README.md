@@ -6,50 +6,50 @@ This is a catalog of PlayStation&reg;, Xbox&reg;, Nintendo&reg;, Epic Games&reg;
 
 **Not updated regularly.**
 
+**January 31, 2027**: `.jsonl` files will be used, instead of `.json`.
+
 If needed, you can [view a builder online](https://minkcbos.retool.com/app/game-store-catalog) to help make URL schemas and see examples.
 
 If you'd like to maintain your own database(s), see [`Ephellon/store-scraper`](https://github.com/Ephellon/store-scraper).
 
-If you're looking for the original pretty-printed JSON version, see [INITIAL_README](INITIAL_README.md) - on the [`json` branch](https://github.com/Ephellon/game-store-catalog/tree/json) it is published as `README.md` alongside the `*.json` files. **The examples below are pretty-printed for readability only; in the actual `.jsonl` files, each entry is a single compact line.**
+**The examples below are pretty-printed for readability only; in the actual `.json`/`.jsonl` files, each entry is a single compact line.**
+
+* [`json` branch](https://github.com/Ephellon/game-store-catalog/tree/json) → the normal JSON files
+* [`jsonl` branch](https://github.com/Ephellon/game-store-catalog/tree/jsonl) → the new JSONL files
 
 ----
 
-<!-- START REPLACEMENT --
-    "name": "([^"]+)(?:[&: ]+|\([&+: ]*\)|\[[&+: ]*\])"
-    "name": "$1"
--- END REPLACEMENT -->
-
 #### PlayStation&reg;
 
-- `/psn` &mdash; All (__19,042__<!--@psn.size-->) PlayStation&reg; (PS4&trade; & PS5&trade;) games
-- `/ps5` &mdash; All (__10,718__<!--@ps5.size-->) PlayStation&reg;5&trade; games
-- `/ps4` &mdash; All (__12,386__<!--@ps4.size-->) PlayStation&reg;4&trade; games
+- `/psn` &mdash; All (__19,232__<!--@psn.size-->) PlayStation&reg; (PS4&trade; & PS5&trade;) games
+- `/ps5` &mdash; All (__10,865__<!--@ps5.size-->) PlayStation&reg;5&trade; games
+- `/ps4` &mdash; All (__12,474__<!--@ps4.size-->) PlayStation&reg;4&trade; games
 
 #### Xbox&reg;
 
-- `/xbox` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
-- `/xbox-console` &mdash; All (__18,178__<!--@xbox.size-->) Xbox&reg; games
-- `/xbox-pc` &mdash; All (__18,178__<!--@xbox.size-->) PC games
+- `/xbox` &mdash; All (__18,272__<!--@xbox.size-->) Xbox&reg; (Xbox&reg; & PC) games
+- `/xbox-console` &mdash; All (__18,272__<!--@xbox.size-->) Xbox&reg; games
+- `/xbox-pc` &mdash; All (__18,272__<!--@xbox.size-->) PC games
 
 #### Nintendo&reg;
 
-- `/nintendo` &mdash; All (__15,068__<!--@nintendo.size-->) Nintendo&reg; games
+- `/nintendo` &mdash; All (__15,332__<!--@nintendo.size-->) Nintendo&reg; games
 
 #### Steam&reg;
 
-- `/steam` &mdash; All (__206,192__<!--@steam.size-->) Steam&reg; games
+- `/steam` &mdash; All (__211,085__<!--@steam.size-->) Steam&reg; games
 
 #### Epic Games&reg;
 
-- `/epic` &mdash; All (__6,739__<!--@epic.size-->) Epic Games&reg; games
+- `/epic` &mdash; All (__6,921__<!--@epic.size-->) Epic Games&reg; games
 
 #### Quick links to entire libraries (large files)
 
 | PlayStation&reg;  | Xbox&reg;         | Nintendo&reg;     | Steam&reg;        | Epic Games&reg;   |
 | ----------------- | ----------------- | ----------------- | ----------------- | ----------------- |
-| [PlayStation&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/!.jsonl) | [Xbox&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/!.jsonl) | [Nintendo&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/!.jsonl) | [Steam&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/!.jsonl) | [Epic Games&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/!.jsonl) |
-| [PlayStation&reg;5&trade;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/ps5/!.jsonl) | [Xbox&reg; Console](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox-console/!.jsonl) | - | - | - |
-| [PlayStation&reg;4&trade;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/ps4/!.jsonl) | [Xbox&reg; PC](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox-pc/!.jsonl) | - | - | - |
+| [PlayStation&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/!.jsonl) | [Xbox&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/!.jsonl) | [Nintendo&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/!.jsonl) | [Steam&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/!.jsonl) | [Epic Games&reg;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/!.jsonl) |
+| [PlayStation&reg;5&trade;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/ps5/!.jsonl) | [Xbox&reg; Console](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox-console/!.jsonl) | - | - | - |
+| [PlayStation&reg;4&trade;](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/ps4/!.jsonl) | [Xbox&reg; PC](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox-pc/!.jsonl) | - | - | - |
 
 ----
 
@@ -116,19 +116,40 @@ If you're looking for the original pretty-printed JSON version, see [INITIAL_REA
 
 ### Using the `.jsonl` files
 
-Nothing else changes: `$.json` metadata stays pretty-printed JSON, and every line of every `.jsonl` file is exactly one entry from the corresponding old `.json` array, in the same order - just deformatted: one compact JSON value per LF-terminated UTF-8 line (a `[name, properties]` pair in `!.jsonl`, a game object in the letter shards), with no indentation. Epic's file, for example, shrinks from ~3.5 MB pretty-printed to ~2.3 MB as JSONL (6,670 lines, matching `epic/$.json`).
+Files (**except** `$.json`) will be transitioned to `.jsonl` format.
 
-**Breaking change:** update any URL or filename from `.json` to `.jsonl` for every catalog file except `$.json`, and parse it line by line - `.jsonl` is JSON Lines (NDJSON), not a single JSON document, so whole-file `JSON.parse` will fail. Old `.json` URLs (except `$.json`) will stop working once the rollout lands.
+- In `!.jsonl`: one line = one `[name, gameObject]` pair.
+- In the letter files (`a.jsonl`, `s.jsonl`, …): one line = one game object.
 
-Best practices:
+For example, Epic shrinks from ~3.5 MB to ~2.3 MB (6,670 lines), and keeps all of its information (checked against `epic/$.json`).
 
-- **Stream it, don't load it.** Read one line at a time and `JSON.parse` / `json.loads` each line; a full catalog (Steam especially) never needs to be in memory at once.
-- **Sanity-check the line count.** For `!.jsonl` it should equal `size` in that store's `$.json`; for the letter shards, their line counts together should too. Skip blank lines (e.g. a trailing newline).
-- **Enjoy the diffs.** One game per line means a catalog update diffs as +/- one line per changed game instead of a block of re-indented JSON. Keep lines in a stable order when regenerating, or diffs will churn.
-- **Need only one letter?** Use the matching letter shard (`a.jsonl`, `s.jsonl`, ...) instead of the whole `!.jsonl`.
-- **Git/LFS note for maintainers:** the deformatting is done by a *cleaner* pass, and the existing `*.json` Git LFS pattern in `.gitattributes` does not match `.jsonl` - update patterns (or drop LFS for these files) as part of the rollout so the new files are tracked as intended.
+#### What is JSONL?
 
-Plain JavaScript (modern browsers and Node 18+ / Deno - uses global `fetch`, no imports or build step):
+A normal `.json` file is **one** big document, usually spread over many indented lines for readability.
+
+A `.jsonl` file has **no outer brackets and no commas between entries**. Each line is a complete, self-contained JSON value:
+
+JSON
+```json
+[
+    ["Example Game", {"price": 10}],
+    ["Another Game", {"price": 20}]
+]
+```
+
+JSONL
+```jsonl
+["Example Game", {"price": 10}]
+["Another Game", {"price": 20}]
+```
+
+#### Breaking changes
+
+- Rename every catalog file from `.json` to `.jsonl` — except `$.json`.
+- Parse it **line by line**, not as one whole file. Whole-file `JSON.parse` (or `json.loads`) will fail.
+- Old `.json` URLs (except `$.json`) will stop working when this rolls out.
+
+Plain JavaScript:
 
 ```js
 // Letter-shard lines are game objects directly; !.jsonl lines are [name, game] pairs.
@@ -140,7 +161,7 @@ async function loadJsonl(url) {
     .map(function (line) { return JSON.parse(line); });
 }
 
-loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.jsonl")
+loadJsonl("https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/a.jsonl")
   .then(function (games) { console.log(games[0].name, games[0].uuid, games[0].platforms); });
 
 // Whole catalog: loadJsonl(".../steam/!.jsonl") resolves to [name, game][] pairs;
@@ -180,71 +201,72 @@ jq -c . steam/!.jsonl        # validate / re-emit compact lines
 jq -s . steam/!.jsonl        # slurp back into one JSON array of pairs
 jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 ```
+
 ----
 
 # PlayStation&reg;
 
-<details><summary><b>19,042</b><!--@psn.size--> games | <b>2026-12-13T17:42:14.083Z</b><!--@psn.date--> | <b>+96</b><!--@psn.diff|s--></summary>
+<details><summary><b>19,232</b><!--@psn.size--> games | <b>2026-12-29T07:12:53.385Z</b><!--@psn.date--> | <b>+45</b><!--@psn.diff|s--></summary>
 
-[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/!.jsonl) - All games (large file size)
+[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/!.jsonl) - All games (large file size)
 
   - Saved as JSONL - one `[name:string, properties:object]` pair per line (see Using !.jsonl below)
 
-[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
+[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
 
   - e.g. `0 Degrees` `[PROTOTYPE™]` `#Funtime`
 
-[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/a.jsonl) - All games that begin with `A`
+[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/a.jsonl) - All games that begin with `A`
 
-[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/b.jsonl) - All games that begin with `B`
+[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/b.jsonl) - All games that begin with `B`
 
-[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/c.jsonl) - All games that begin with `C`
+[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/c.jsonl) - All games that begin with `C`
 
-[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/d.jsonl) - All games that begin with `D`
+[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/d.jsonl) - All games that begin with `D`
 
-[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/e.jsonl) - All games that begin with `E`
+[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/e.jsonl) - All games that begin with `E`
 
-[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/f.jsonl) - All games that begin with `F`
+[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/f.jsonl) - All games that begin with `F`
 
-[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/g.jsonl) - All games that begin with `G`
+[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/g.jsonl) - All games that begin with `G`
 
-[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/h.jsonl) - All games that begin with `H`
+[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/h.jsonl) - All games that begin with `H`
 
-[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/i.jsonl) - All games that begin with `I`
+[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/i.jsonl) - All games that begin with `I`
 
-[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/j.jsonl) - All games that begin with `J`
+[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/j.jsonl) - All games that begin with `J`
 
-[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/k.jsonl) - All games that begin with `K`
+[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/k.jsonl) - All games that begin with `K`
 
-[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/l.jsonl) - All games that begin with `L`
+[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/l.jsonl) - All games that begin with `L`
 
-[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/m.jsonl) - All games that begin with `M`
+[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/m.jsonl) - All games that begin with `M`
 
-[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/n.jsonl) - All games that begin with `N`
+[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/n.jsonl) - All games that begin with `N`
 
-[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/o.jsonl) - All games that begin with `O`
+[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/o.jsonl) - All games that begin with `O`
 
-[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/p.jsonl) - All games that begin with `P`
+[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/p.jsonl) - All games that begin with `P`
 
-[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/q.jsonl) - All games that begin with `Q`
+[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/q.jsonl) - All games that begin with `Q`
 
-[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/r.jsonl) - All games that begin with `R`
+[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/r.jsonl) - All games that begin with `R`
 
-[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/s.jsonl) - All games that begin with `S`
+[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/s.jsonl) - All games that begin with `S`
 
-[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/t.jsonl) - All games that begin with `T`
+[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/t.jsonl) - All games that begin with `T`
 
-[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/u.jsonl) - All games that begin with `U`
+[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/u.jsonl) - All games that begin with `U`
 
-[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/v.jsonl) - All games that begin with `V`
+[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/v.jsonl) - All games that begin with `V`
 
-[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/w.jsonl) - All games that begin with `W`
+[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/w.jsonl) - All games that begin with `W`
 
-[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/x.jsonl) - All games that begin with `X`
+[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/x.jsonl) - All games that begin with `X`
 
-[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/y.jsonl) - All games that begin with `Y`
+[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/y.jsonl) - All games that begin with `Y`
 
-[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/psn/z.jsonl) - All games that begin with `Z`
+[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/psn/z.jsonl) - All games that begin with `Z`
 
 </details>
 
@@ -269,67 +291,67 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Xbox&reg;
 
-<details><summary><b>18,178</b><!--@xbox.size--> games | <b>2026-12-13T17:43:15.497Z</b><!--@xbox.date--> | <b>+72</b><!--@xbox.diff|s--></summary>
+<details><summary><b>18,272</b><!--@xbox.size--> games | <b>2026-12-29T07:14:05.178Z</b><!--@xbox.date--> | <b>+26</b><!--@xbox.diff|s--></summary>
 
-[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/!.jsonl) - All games (large file size)
+[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/!.jsonl) - All games (large file size)
 
   - Saved as JSONL - one `[name:string, properties:object]` pair per line (see Using !.jsonl below)
 
-[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
+[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
 
   - e.g. `20XX` `3on3 FreeStyle` `890B`
 
-[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/a.jsonl) - All games that begin with `A`
+[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/a.jsonl) - All games that begin with `A`
 
-[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/b.jsonl) - All games that begin with `B`
+[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/b.jsonl) - All games that begin with `B`
 
-[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/c.jsonl) - All games that begin with `C`
+[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/c.jsonl) - All games that begin with `C`
 
-[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/d.jsonl) - All games that begin with `D`
+[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/d.jsonl) - All games that begin with `D`
 
-[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/e.jsonl) - All games that begin with `E`
+[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/e.jsonl) - All games that begin with `E`
 
-[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/f.jsonl) - All games that begin with `F`
+[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/f.jsonl) - All games that begin with `F`
 
-[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/g.jsonl) - All games that begin with `G`
+[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/g.jsonl) - All games that begin with `G`
 
-[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/h.jsonl) - All games that begin with `H`
+[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/h.jsonl) - All games that begin with `H`
 
-[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/i.jsonl) - All games that begin with `I`
+[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/i.jsonl) - All games that begin with `I`
 
-[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/j.jsonl) - All games that begin with `J`
+[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/j.jsonl) - All games that begin with `J`
 
-[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/k.jsonl) - All games that begin with `K`
+[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/k.jsonl) - All games that begin with `K`
 
-[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/l.jsonl) - All games that begin with `L`
+[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/l.jsonl) - All games that begin with `L`
 
-[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/m.jsonl) - All games that begin with `M`
+[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/m.jsonl) - All games that begin with `M`
 
-[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/n.jsonl) - All games that begin with `N`
+[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/n.jsonl) - All games that begin with `N`
 
-[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/o.jsonl) - All games that begin with `O`
+[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/o.jsonl) - All games that begin with `O`
 
-[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/p.jsonl) - All games that begin with `P`
+[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/p.jsonl) - All games that begin with `P`
 
-[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/q.jsonl) - All games that begin with `Q`
+[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/q.jsonl) - All games that begin with `Q`
 
-[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/r.jsonl) - All games that begin with `R`
+[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/r.jsonl) - All games that begin with `R`
 
-[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/s.jsonl) - All games that begin with `S`
+[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/s.jsonl) - All games that begin with `S`
 
-[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/t.jsonl) - All games that begin with `T`
+[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/t.jsonl) - All games that begin with `T`
 
-[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/u.jsonl) - All games that begin with `U`
+[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/u.jsonl) - All games that begin with `U`
 
-[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/v.jsonl) - All games that begin with `V`
+[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/v.jsonl) - All games that begin with `V`
 
-[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/w.jsonl) - All games that begin with `W`
+[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/w.jsonl) - All games that begin with `W`
 
-[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/x.jsonl) - All games that begin with `X`
+[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/x.jsonl) - All games that begin with `X`
 
-[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/y.jsonl) - All games that begin with `Y`
+[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/y.jsonl) - All games that begin with `Y`
 
-[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/xbox/z.jsonl) - All games that begin with `Z`
+[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/xbox/z.jsonl) - All games that begin with `Z`
 
 </details>
 
@@ -356,67 +378,67 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Nintendo&reg;
 
-<details><summary><b>15,068</b><!--@nintendo.size--> games | <b>2026-12-13T17:36:25.299Z</b><!--@nintendo.date--> | <b>+1,766</b><!--@nintendo.diff|s--></summary>
+<details><summary><b>15,332</b><!--@nintendo.size--> games | <b>2026-12-29T07:08:14.461Z</b><!--@nintendo.date--> | <b>+105</b><!--@nintendo.diff|s--></summary>
 
-[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/!.jsonl) - All games (large file size)
+[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/!.jsonl) - All games (large file size)
 
   - Saved as JSONL - one `[name:string, properties:object]` pair per line (see Using !.jsonl below)
 
-[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
+[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/_.jsonl) - All games that begin with a non-alphabetic character (`0` `[` etc.)
 
   - e.g. `密室のサクリファイス／ABYSS OF THE SACRIFICE` `3D ADVANTIME` `8Doors: Arum's Afterlife Adventure`
 
-[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/a.jsonl) - All games that begin with `A`
+[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/a.jsonl) - All games that begin with `A`
 
-[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/b.jsonl) - All games that begin with `B`
+[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/b.jsonl) - All games that begin with `B`
 
-[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/c.jsonl) - All games that begin with `C`
+[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/c.jsonl) - All games that begin with `C`
 
-[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/d.jsonl) - All games that begin with `D`
+[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/d.jsonl) - All games that begin with `D`
 
-[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/e.jsonl) - All games that begin with `E`
+[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/e.jsonl) - All games that begin with `E`
 
-[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/f.jsonl) - All games that begin with `F`
+[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/f.jsonl) - All games that begin with `F`
 
-[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/g.jsonl) - All games that begin with `G`
+[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/g.jsonl) - All games that begin with `G`
 
-[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/h.jsonl) - All games that begin with `H`
+[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/h.jsonl) - All games that begin with `H`
 
-[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/i.jsonl) - All games that begin with `I`
+[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/i.jsonl) - All games that begin with `I`
 
-[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/j.jsonl) - All games that begin with `J`
+[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/j.jsonl) - All games that begin with `J`
 
-[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/k.jsonl) - All games that begin with `K`
+[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/k.jsonl) - All games that begin with `K`
 
-[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/l.jsonl) - All games that begin with `L`
+[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/l.jsonl) - All games that begin with `L`
 
-[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/m.jsonl) - All games that begin with `M`
+[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/m.jsonl) - All games that begin with `M`
 
-[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/n.jsonl) - All games that begin with `N`
+[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/n.jsonl) - All games that begin with `N`
 
-[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/o.jsonl) - All games that begin with `O`
+[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/o.jsonl) - All games that begin with `O`
 
-[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/p.jsonl) - All games that begin with `P`
+[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/p.jsonl) - All games that begin with `P`
 
-[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/q.jsonl) - All games that begin with `Q`
+[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/q.jsonl) - All games that begin with `Q`
 
-[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/r.jsonl) - All games that begin with `R`
+[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/r.jsonl) - All games that begin with `R`
 
-[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/s.jsonl) - All games that begin with `S`
+[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/s.jsonl) - All games that begin with `S`
 
-[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/t.jsonl) - All games that begin with `T`
+[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/t.jsonl) - All games that begin with `T`
 
-[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/u.jsonl) - All games that begin with `U`
+[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/u.jsonl) - All games that begin with `U`
 
-[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/v.jsonl) - All games that begin with `V`
+[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/v.jsonl) - All games that begin with `V`
 
-[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/w.jsonl) - All games that begin with `W`
+[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/w.jsonl) - All games that begin with `W`
 
-[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/x.jsonl) - All games that begin with `X`
+[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/x.jsonl) - All games that begin with `X`
 
-[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/y.jsonl) - All games that begin with `Y`
+[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/y.jsonl) - All games that begin with `Y`
 
-[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/nintendo/z.jsonl) - All games that begin with `Z`
+[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/nintendo/z.jsonl) - All games that begin with `Z`
 
 </details>
 
@@ -441,67 +463,67 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Steam&reg;
 
-<details><summary><b>206,192</b><!--@steam.size--> games | <b>2026-12-13T18:27:21.453Z</b><!--@steam.date--> | <b>+2,329</b><!--@steam.diff|s--></summary>
+<details><summary><b>211,085</b><!--@steam.size--> games | <b>2026-12-29T07:40:20.276Z</b><!--@steam.date--> | <b>+1,485</b><!--@steam.diff|s--></summary>
 
-[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/!.jsonl) - All games (large file size)
+[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/!.jsonl) - All games (large file size)
 
   - Saved as JSONL - one `[name:string, properties:object]` pair per line (see Using !.jsonl below)
 
-[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/_.jsonl) - All games that begin with a non-alphabetic (Latin) character (`0` `[` etc.)
+[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/_.jsonl) - All games that begin with a non-alphabetic (Latin) character (`0` `[` etc.)
 
   - e.g. `890B` `Àrengard-Invasion` `执谕者：坠月之兆（Archenemy: Lunafall）`
 
-[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/a.jsonl) - All games that begin with `A`
+[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/a.jsonl) - All games that begin with `A`
 
-[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/b.jsonl) - All games that begin with `B`
+[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/b.jsonl) - All games that begin with `B`
 
-[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/c.jsonl) - All games that begin with `C`
+[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/c.jsonl) - All games that begin with `C`
 
-[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/d.jsonl) - All games that begin with `D`
+[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/d.jsonl) - All games that begin with `D`
 
-[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/e.jsonl) - All games that begin with `E`
+[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/e.jsonl) - All games that begin with `E`
 
-[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/f.jsonl) - All games that begin with `F`
+[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/f.jsonl) - All games that begin with `F`
 
-[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/g.jsonl) - All games that begin with `G`
+[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/g.jsonl) - All games that begin with `G`
 
-[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/h.jsonl) - All games that begin with `H`
+[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/h.jsonl) - All games that begin with `H`
 
-[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/i.jsonl) - All games that begin with `I`
+[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/i.jsonl) - All games that begin with `I`
 
-[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/j.jsonl) - All games that begin with `J`
+[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/j.jsonl) - All games that begin with `J`
 
-[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/k.jsonl) - All games that begin with `K`
+[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/k.jsonl) - All games that begin with `K`
 
-[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/l.jsonl) - All games that begin with `L`
+[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/l.jsonl) - All games that begin with `L`
 
-[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/m.jsonl) - All games that begin with `M`
+[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/m.jsonl) - All games that begin with `M`
 
-[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/n.jsonl) - All games that begin with `N`
+[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/n.jsonl) - All games that begin with `N`
 
-[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/o.jsonl) - All games that begin with `O`
+[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/o.jsonl) - All games that begin with `O`
 
-[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/p.jsonl) - All games that begin with `P`
+[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/p.jsonl) - All games that begin with `P`
 
-[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/q.jsonl) - All games that begin with `Q`
+[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/q.jsonl) - All games that begin with `Q`
 
-[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/r.jsonl) - All games that begin with `R`
+[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/r.jsonl) - All games that begin with `R`
 
-[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/s.jsonl) - All games that begin with `S`
+[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/s.jsonl) - All games that begin with `S`
 
-[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/t.jsonl) - All games that begin with `T`
+[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/t.jsonl) - All games that begin with `T`
 
-[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/u.jsonl) - All games that begin with `U`
+[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/u.jsonl) - All games that begin with `U`
 
-[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/v.jsonl) - All games that begin with `V`
+[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/v.jsonl) - All games that begin with `V`
 
-[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/w.jsonl) - All games that begin with `W`
+[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/w.jsonl) - All games that begin with `W`
 
-[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/x.jsonl) - All games that begin with `X`
+[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/x.jsonl) - All games that begin with `X`
 
-[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/y.jsonl) - All games that begin with `Y`
+[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/y.jsonl) - All games that begin with `Y`
 
-[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/steam/z.jsonl) - All games that begin with `Z`
+[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/steam/z.jsonl) - All games that begin with `Z`
 
 </details>
 
@@ -527,67 +549,67 @@ jq -r 'select(.[1].platforms | index("Windows")) | .[0]' steam/!.jsonl
 
 # Epic Games&reg;
 
-<details><summary><b>6,739</b><!--@epic.size--> games | <b>2026-12-13T17:34:58.682Z</b><!--@epic.date--> | <b>+69</b><!--@epic.diff|s--></summary>
+<details><summary><b>6,921</b><!--@epic.size--> games | <b>2026-12-29T07:21:36.773Z</b><!--@epic.date--> | <b>+86</b><!--@epic.diff|s--></summary>
 
-[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/!.jsonl) - All games (large file size)
+[`!.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/!.jsonl) - All games (large file size)
 
   - Saved as JSONL - one `[name:string, properties:object]` pair per line (see Using !.jsonl below)
 
-[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/_.jsonl) - All games that begin with a non-alphabetic (Latin) character (`0` `[` etc.)
+[`_.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/_.jsonl) - All games that begin with a non-alphabetic (Latin) character (`0` `[` etc.)
 
   - e.g. `2 in 1 Experience Hidden Objects` `"Buy The Game, I Have a Gun" -Sheesh-Man` `[REDACTED]`
 
-[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/a.jsonl) - All games that begin with `A`
+[`a.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/a.jsonl) - All games that begin with `A`
 
-[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/b.jsonl) - All games that begin with `B`
+[`b.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/b.jsonl) - All games that begin with `B`
 
-[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/c.jsonl) - All games that begin with `C`
+[`c.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/c.jsonl) - All games that begin with `C`
 
-[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/d.jsonl) - All games that begin with `D`
+[`d.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/d.jsonl) - All games that begin with `D`
 
-[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/e.jsonl) - All games that begin with `E`
+[`e.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/e.jsonl) - All games that begin with `E`
 
-[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/f.jsonl) - All games that begin with `F`
+[`f.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/f.jsonl) - All games that begin with `F`
 
-[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/g.jsonl) - All games that begin with `G`
+[`g.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/g.jsonl) - All games that begin with `G`
 
-[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/h.jsonl) - All games that begin with `H`
+[`h.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/h.jsonl) - All games that begin with `H`
 
-[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/i.jsonl) - All games that begin with `I`
+[`i.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/i.jsonl) - All games that begin with `I`
 
-[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/j.jsonl) - All games that begin with `J`
+[`j.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/j.jsonl) - All games that begin with `J`
 
-[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/k.jsonl) - All games that begin with `K`
+[`k.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/k.jsonl) - All games that begin with `K`
 
-[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/l.jsonl) - All games that begin with `L`
+[`l.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/l.jsonl) - All games that begin with `L`
 
-[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/m.jsonl) - All games that begin with `M`
+[`m.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/m.jsonl) - All games that begin with `M`
 
-[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/n.jsonl) - All games that begin with `N`
+[`n.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/n.jsonl) - All games that begin with `N`
 
-[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/o.jsonl) - All games that begin with `O`
+[`o.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/o.jsonl) - All games that begin with `O`
 
-[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/p.jsonl) - All games that begin with `P`
+[`p.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/p.jsonl) - All games that begin with `P`
 
-[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/q.jsonl) - All games that begin with `Q`
+[`q.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/q.jsonl) - All games that begin with `Q`
 
-[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/r.jsonl) - All games that begin with `R`
+[`r.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/r.jsonl) - All games that begin with `R`
 
-[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/s.jsonl) - All games that begin with `S`
+[`s.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/s.jsonl) - All games that begin with `S`
 
-[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/t.jsonl) - All games that begin with `T`
+[`t.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/t.jsonl) - All games that begin with `T`
 
-[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/u.jsonl) - All games that begin with `U`
+[`u.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/u.jsonl) - All games that begin with `U`
 
-[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/v.jsonl) - All games that begin with `V`
+[`v.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/v.jsonl) - All games that begin with `V`
 
-[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/w.jsonl) - All games that begin with `W`
+[`w.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/w.jsonl) - All games that begin with `W`
 
-[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/x.jsonl) - All games that begin with `X`
+[`x.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/x.jsonl) - All games that begin with `X`
 
-[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/y.jsonl) - All games that begin with `Y`
+[`y.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/y.jsonl) - All games that begin with `Y`
 
-[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/main/epic/z.jsonl) - All games that begin with `Z`
+[`z.jsonl`](https://raw.githubusercontent.com/Ephellon/game-store-catalog/jsonl/epic/z.jsonl) - All games that begin with `Z`
 
 </details>
 
